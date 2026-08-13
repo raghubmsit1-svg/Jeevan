@@ -1,0 +1,1244 @@
+[
+  {
+    "id": "TC001",
+    "title": "Complete triage and dispatch ambulance",
+    "description": "Verifies a citizen can complete the triage step and confirm ambulance dispatch successfully.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select an emergency category"
+      },
+      {
+        "type": "action",
+        "description": "Complete the AI triage step"
+      },
+      {
+        "type": "action",
+        "description": "Confirm ambulance dispatch"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the ambulance dispatch is confirmed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the tracking step is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Complete dispatch and view live tracking",
+    "description": "A citizen can confirm dispatch and reach the live ambulance tracking map.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select any emergency type"
+      },
+      {
+        "type": "action",
+        "description": "Complete triage"
+      },
+      {
+        "type": "action",
+        "description": "Confirm and dispatch the ambulance"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the live tracking map is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Start an emergency dispatch from the hero page",
+    "description": "A citizen can begin the emergency dispatch flow from the landing page and reach emergency type selection.",
+    "category": "JEEVAN AI Hero Landing Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the trigger emergency dispatch control"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the emergency dispatch flow is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Track ambulance and see hospital notified",
+    "description": "Verifies a citizen can view live ambulance tracking and the hospital notification after dispatch confirmation.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select an emergency category"
+      },
+      {
+        "type": "action",
+        "description": "Complete the AI triage step"
+      },
+      {
+        "type": "action",
+        "description": "Confirm ambulance dispatch"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify live GPS tracking or telemetry is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the hospital notification is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "View hospital notification after dispatch",
+    "description": "A citizen can open hospital status after dispatch and see that the hospital has been notified.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select any emergency type"
+      },
+      {
+        "type": "action",
+        "description": "Complete triage"
+      },
+      {
+        "type": "action",
+        "description": "Confirm and dispatch the ambulance"
+      },
+      {
+        "type": "action",
+        "description": "Open hospital status"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the hospital notification card is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Choose a cardiac emergency and start triage",
+    "description": "A citizen can select a cardiac emergency type and reach the AI triage screen.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select the cardiac emergency type"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the AI triage screen is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Complete emergency category selection",
+    "description": "Verifies a citizen can choose an emergency type and continue the guided dispatch flow.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select an emergency category"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the category selection is accepted and the next step is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Switch to emergency dispatch from global navigation",
+    "description": "A user can use the global navigation to open the emergency dispatch flow from another page.",
+    "category": "Global Role Switcher Navigation Header",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Click the emergency dispatch link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the emergency dispatch flow is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Skip triage and continue dispatch",
+    "description": "Verifies a citizen can skip the AI triage step and still proceed through dispatch confirmation.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select an emergency category"
+      },
+      {
+        "type": "action",
+        "description": "Skip the AI triage step"
+      },
+      {
+        "type": "action",
+        "description": "Confirm ambulance dispatch"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the ambulance dispatch is confirmed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Submit a triage message and receive guidance",
+    "description": "A citizen can send a triage message and see a response with a risk level banner.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select any emergency type"
+      },
+      {
+        "type": "action",
+        "description": "Type a triage message into the chat input"
+      },
+      {
+        "type": "action",
+        "description": "Submit the triage message"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a triage response is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a risk level banner is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Switch between roles without losing navigation context",
+    "description": "Verifies the global role navigation lets a user move between citizen, driver, dispatcher, hospital, and profile views from the shared app shell.",
+    "category": "Global Role Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the driver view from the global navigation"
+      },
+      {
+        "type": "action",
+        "description": "Open the dispatcher view from the global navigation"
+      },
+      {
+        "type": "action",
+        "description": "Open the hospital view from the global navigation"
+      },
+      {
+        "type": "action",
+        "description": "Open the citizen profile view from the global navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the role views are accessible from the shared navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the active view changes as each role is opened"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Launch emergency dispatch from profile",
+    "description": "A citizen can start an emergency dispatch from the medical profile dashboard and reach the emergency flow.",
+    "category": "Citizen Medical Profile Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Launch the emergency dispatch flow"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the emergency dispatch flow is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Complete hospital handoff",
+    "description": "Verifies a driver can finish the transport workflow at the hospital and see the trip completion summary.",
+    "category": "Ambulance Driver Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /driver"
+      },
+      {
+        "type": "action",
+        "description": "Click the dispatch acceptance control"
+      },
+      {
+        "type": "action",
+        "description": "Click the arrival on scene control"
+      },
+      {
+        "type": "action",
+        "description": "Click the patient loaded and depart control"
+      },
+      {
+        "type": "action",
+        "description": "Click the hospital handoff completion control"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a trip completion summary is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the handoff details are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Open the citizen emergency flow from the citizen portal card",
+    "description": "A user can launch the emergency dispatch experience by selecting the citizen app portal card.",
+    "category": "JEEVAN AI Hero Landing Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the citizen app portal card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the emergency dispatch flow is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Skip triage and begin ambulance search",
+    "description": "A citizen can skip triage and move directly into the ambulance search stage.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select any emergency type"
+      },
+      {
+        "type": "action",
+        "description": "Skip triage"
+      },
+      {
+        "type": "action",
+        "description": "Start dispatch"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the ambulance search radar screen is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "Review hospital telemetry and ECG",
+    "description": "Verifies hospital staff can open the ER hub and review incoming telemetry together with the ECG monitor.",
+    "category": "Hospital ER Hub Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /hospital"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the incoming patient alert is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify live telemetry values are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the ECG monitor is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "Switch to driver portal from global navigation",
+    "description": "A user can use the global navigation to open the driver portal from another page.",
+    "category": "Global Role Switcher Navigation Header",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Click the driver portal link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the driver portal is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC018",
+    "title": "Complete citizen login and enter the emergency portal",
+    "description": "A citizen can submit role credentials from the login portal and reach the emergency dispatch flow.",
+    "category": "Role Login Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Select the citizen role"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the phone field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the access form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the emergency dispatch flow is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC019",
+    "title": "Complete driver dispatch acceptance",
+    "description": "Verifies a driver can accept an incoming dispatch and see the assignment status update to accepted.",
+    "category": "Ambulance Driver Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /driver"
+      },
+      {
+        "type": "action",
+        "description": "Click the dispatch acceptance control"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dispatch status is updated to accepted"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC020",
+    "title": "Switch to dispatcher dashboard from global navigation",
+    "description": "A user can use the global navigation to open the dispatcher dashboard from another page.",
+    "category": "Global Role Switcher Navigation Header",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Click the dispatcher dashboard link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dispatcher dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC021",
+    "title": "Use citizen quick demo entry to start dispatch",
+    "description": "A citizen can skip credential entry and open the emergency dispatch flow through the quick demo path.",
+    "category": "Role Login Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Select the citizen role"
+      },
+      {
+        "type": "action",
+        "description": "Choose the quick demo emergency option"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the emergency dispatch flow is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC022",
+    "title": "Filter dispatcher view to critical incidents",
+    "description": "Verifies a dispatcher can switch to the critical filter and see only critical incidents.",
+    "category": "Dispatcher Central Command Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dispatcher"
+      },
+      {
+        "type": "action",
+        "description": "Click the critical incident filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify only critical incidents are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC023",
+    "title": "Enter the dispatcher dashboard from the global navigation",
+    "description": "A user can switch between role views and land on the dispatcher dashboard without losing navigation context.",
+    "category": "JEEVAN AI Hero Landing Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the hospital ER hub portal card"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the citizen or driver role view using the global role navigation"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the dispatcher portal using the global role navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dispatcher dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC024",
+    "title": "Mark driver arrival on scene",
+    "description": "Verifies a driver can progress an accepted dispatch to the on scene stage.",
+    "category": "Ambulance Driver Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /driver"
+      },
+      {
+        "type": "action",
+        "description": "Click the dispatch acceptance control"
+      },
+      {
+        "type": "action",
+        "description": "Click the arrival on scene control"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dispatch status is updated to on scene"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC025",
+    "title": "Switch to hospital ER dashboard from global navigation",
+    "description": "A user can use the global navigation to open the hospital ER dashboard from another page.",
+    "category": "Global Role Switcher Navigation Header",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Click the hospital ER link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the hospital ER dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC026",
+    "title": "Enter the driver portal from the global navigation",
+    "description": "A user can switch from another role view into the driver portal through shared navigation.",
+    "category": "JEEVAN AI Hero Landing Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the driver portal card"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the dispatcher or hospital role view using the global role navigation"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the driver portal using the global role navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the driver portal is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC027",
+    "title": "Complete pre-arrival checklist",
+    "description": "Verifies hospital staff can toggle pre-arrival checklist items and see the checklist state update.",
+    "category": "Hospital ER Hub Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /hospital"
+      },
+      {
+        "type": "action",
+        "description": "Toggle a pre-arrival checklist item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the checklist item is marked complete"
+      },
+      {
+        "type": "action",
+        "description": "Toggle the same checklist item again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the checklist item is marked incomplete"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC028",
+    "title": "Review all dispatcher incidents",
+    "description": "Verifies a dispatcher can open the incident dashboard and see the full incident list.",
+    "category": "Dispatcher Central Command Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dispatcher"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the incident list is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify multiple incidents are visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC029",
+    "title": "Open the role login portal from the hero page",
+    "description": "A user can reach the role-based login portal from the landing page.",
+    "category": "JEEVAN AI Hero Landing Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the sign in with role credentials link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the role login portal is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC030",
+    "title": "Review trauma bay occupancy",
+    "description": "Verifies hospital staff can see bay occupancy status and identify ready, reserved, and occupied trauma bays.",
+    "category": "Hospital ER Hub Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /hospital"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify trauma bay occupancy information is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify bay status indicators are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC031",
+    "title": "Switch to profile from global navigation",
+    "description": "A user can use the global navigation to open the citizen medical profile dashboard from another page.",
+    "category": "Global Role Switcher Navigation Header",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /driver"
+      },
+      {
+        "type": "action",
+        "description": "Click the profile link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the citizen medical profile dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC032",
+    "title": "Use dispatcher quick demo entry to open central command",
+    "description": "A dispatcher can skip credential entry and open the dispatcher dashboard through the quick demo path.",
+    "category": "Role Login Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Select the dispatcher role"
+      },
+      {
+        "type": "action",
+        "description": "Choose the quick demo option"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dispatcher dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC033",
+    "title": "Depart for hospital after loading patient",
+    "description": "Verifies a driver can move an accepted dispatch through scene response into transport and see the status update to in transit.",
+    "category": "Ambulance Driver Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /driver"
+      },
+      {
+        "type": "action",
+        "description": "Click the dispatch acceptance control"
+      },
+      {
+        "type": "action",
+        "description": "Click the arrival on scene control"
+      },
+      {
+        "type": "action",
+        "description": "Click the patient loaded and depart control"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dispatch status is updated to in transit"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC034",
+    "title": "Search dispatcher incidents",
+    "description": "Verifies a dispatcher can search incidents by type, location, or ID and see the list narrow to matching results.",
+    "category": "Dispatcher Central Command Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dispatcher"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the incident search field with a search term"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the incident list is filtered to matching results"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC035",
+    "title": "Review profile summary details",
+    "description": "A citizen can open the medical profile dashboard and review their core profile summary details.",
+    "category": "Citizen Medical Profile Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the patient profile summary is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify blood group and organ donor information are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC036",
+    "title": "Use driver quick demo entry to open the driver portal",
+    "description": "A driver can skip credential entry and open the driver portal through the quick demo path.",
+    "category": "Role Login Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Select the driver role"
+      },
+      {
+        "type": "action",
+        "description": "Choose the quick demo unit option"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the driver portal is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC037",
+    "title": "Use hospital quick demo entry to open the ER hub",
+    "description": "Hospital staff can skip credential entry and open the hospital ER dashboard through the quick demo path.",
+    "category": "Role Login Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Select the hospital ER role"
+      },
+      {
+        "type": "action",
+        "description": "Choose the quick demo option"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the hospital ER dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC038",
+    "title": "Open hospital ER view from dispatcher incident",
+    "description": "Verifies a dispatcher can open the linked hospital ER view from an incident for coordination.",
+    "category": "Dispatcher Central Command Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dispatcher"
+      },
+      {
+        "type": "action",
+        "description": "Open a hospital ER view from an incident"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the hospital ER dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC039",
+    "title": "Open central command from the hero page",
+    "description": "A user can enter the dispatcher dashboard directly from the landing page.",
+    "category": "JEEVAN AI Hero Landing Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the central command portal card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dispatcher dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC040",
+    "title": "Open driver view from dispatcher incident",
+    "description": "Verifies a dispatcher can open the linked driver portal from an incident for coordination.",
+    "category": "Dispatcher Central Command Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dispatcher"
+      },
+      {
+        "type": "action",
+        "description": "Open a driver view from an incident"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the driver portal is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC041",
+    "title": "Open the driver portal from the hero page",
+    "description": "A user can enter the driver portal directly from the landing page.",
+    "category": "JEEVAN AI Hero Landing Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the driver portal card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the driver portal is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC042",
+    "title": "View medical profile dashboard",
+    "description": "Verifies a citizen can open the profile dashboard and review emergency contacts, history, and past dispatch logs.",
+    "category": "Citizen Medical Profile Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify emergency contacts are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify medical history and past dispatch logs are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC043",
+    "title": "Review past dispatch logs",
+    "description": "A citizen can open the medical profile dashboard and review previous emergency dispatch activity.",
+    "category": "Citizen Medical Profile Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify past emergency dispatch logs are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC044",
+    "title": "Open the hospital ER hub from the hero page",
+    "description": "A user can enter the hospital ER dashboard directly from the landing page.",
+    "category": "JEEVAN AI Hero Landing Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the hospital ER hub portal card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the hospital ER dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC045",
+    "title": "Review driver map and patient vitals on load",
+    "description": "Verifies the driver portal shows the route map overlay and patient vitals needed before responding to a dispatch.",
+    "category": "Ambulance Driver Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /driver"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the route map overlay is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify patient vitals are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC046",
+    "title": "Review medical history and allergy tags",
+    "description": "A citizen can open the medical profile dashboard and review medical history information and allergy tags.",
+    "category": "Citizen Medical Profile Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify medical history information is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify allergy tags are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC047",
+    "title": "Open the driver view from the citizen dispatch flow",
+    "description": "A citizen can jump from an active dispatch into the driver perspective.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select any emergency type"
+      },
+      {
+        "type": "action",
+        "description": "Complete triage"
+      },
+      {
+        "type": "action",
+        "description": "Confirm and dispatch the ambulance"
+      },
+      {
+        "type": "action",
+        "description": "Open driver perspective"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the driver portal is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC048",
+    "title": "Open the hospital ER feed from the citizen dispatch flow",
+    "description": "A citizen can jump from an active dispatch into the hospital ER view.",
+    "category": "Citizen Emergency Dispatch Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /emergency"
+      },
+      {
+        "type": "action",
+        "description": "Select any emergency type"
+      },
+      {
+        "type": "action",
+        "description": "Complete triage"
+      },
+      {
+        "type": "action",
+        "description": "Confirm and dispatch the ambulance"
+      },
+      {
+        "type": "action",
+        "description": "Open hospital ER feed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the hospital ER dashboard is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC049",
+    "title": "Review emergency contacts",
+    "description": "A citizen can open the medical profile dashboard and review emergency contacts.",
+    "category": "Citizen Medical Profile Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify emergency contacts are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC050",
+    "title": "Reset driver tablet workflow",
+    "description": "Verifies a driver can reset the tablet and return to the initial dispatch workflow state.",
+    "category": "Ambulance Driver Portal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /driver"
+      },
+      {
+        "type": "action",
+        "description": "Click the dispatch acceptance control"
+      },
+      {
+        "type": "action",
+        "description": "Click the reset tablet control"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the workflow returns to the initial dispatch state"
+      }
+    ],
+    "priority": "Medium"
+  }
+]
