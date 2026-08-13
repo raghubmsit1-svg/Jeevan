@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 
 type EmergencyStep = "select_type" | "ai_triage" | "finding_unit" | "live_tracking" | "hospital_notified";
@@ -13,28 +13,14 @@ export default function EmergencyPage() {
   const [triageMessages, setTriageMessages] = useState<Array<{ sender: "ai" | "user"; text: string }>>([
     {
       sender: "ai",
-      text: "JEEVAN AI Emergency Triage Active. What is the patient's current condition and location?",
+      text: "JEEVAN Emergency Triage Active. What is the patient's current condition and location?",
     },
   ]);
   const [userInput, setUserInput] = useState("");
   const [isAiThinking, setIsAiThinking] = useState(false);
   const [triageRiskLevel, setTriageRiskLevel] = useState<string | null>(null);
 
-  // Vitals simulation state
-  const [heartRate, setHeartRate] = useState(124);
-  const [bloodPressure, setBloodPressure] = useState("145/90");
-  const [spo2, setSpo2] = useState(94);
-
-  // Simulate vitals fluctuations during live tracking
-  useEffect(() => {
-    if (step === "live_tracking" || step === "hospital_notified") {
-      const interval = setInterval(() => {
-        setHeartRate((prev) => 120 + Math.floor(Math.random() * 8) - 4);
-        setSpo2((prev) => Math.min(99, Math.max(92, prev + (Math.random() > 0.5 ? 1 : -1))));
-      }, 3000);
-      return () => clearInterval(interval);
-    }
-  }, [step]);
+  // Vitals simulation state removed (live monitoring before arrival removed)
 
   const handleSelectEmergencyType = (typeTitle: string) => {
     setSelectedType(typeTitle);
@@ -381,29 +367,7 @@ export default function EmergencyPage() {
               </div>
             </div>
 
-            {/* Live Telemetry Overlay Card */}
-            <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md p-3 rounded-xl border border-outline-variant shadow-lg flex flex-wrap items-center justify-between text-xs">
-              <div className="flex items-center space-x-3">
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-red-600 animate-pulse text-base">favorite</span>
-                  <span className="font-mono-data font-bold text-on-surface">{heartRate} BPM</span>
-                </div>
-                <div className="h-4 w-px bg-outline-variant"></div>
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-blue-600 text-base">speed</span>
-                  <span className="font-mono-data font-bold text-on-surface">BP: {bloodPressure}</span>
-                </div>
-                <div className="h-4 w-px bg-outline-variant"></div>
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-cyan-600 text-base">air</span>
-                  <span className="font-mono-data font-bold text-on-surface">SpO2: {spo2}%</span>
-                </div>
-              </div>
-
-              <span className="text-[10px] font-bold uppercase text-primary-container tracking-wider">
-                Live Vitals Stream Active
-              </span>
-            </div>
+            {/* Live Telemetry Overlay Card - removed before ambulance arrival */}
           </div>
 
           {/* Hospital Bed Notification Panel */}

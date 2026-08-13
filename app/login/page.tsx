@@ -33,7 +33,7 @@ export default function LoginPage() {
             <div className="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center mb-3 shadow-lg">
               <span className="material-symbols-outlined text-white text-3xl">health_and_safety</span>
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight">JEEVAN AI</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">JEEVAN</h1>
             <p className="text-xs text-white/80 font-medium mt-1">Select Role Portal & Sign In</p>
           </div>
         </div>

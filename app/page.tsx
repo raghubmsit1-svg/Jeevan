@@ -21,7 +21,7 @@ export default function HomePage() {
         {/* Animated Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-container/10 border border-primary-container/20 text-primary-container mb-8 animate-pulse">
           <span className="material-symbols-outlined text-sm">bolt</span>
-          <span className="text-xs font-bold uppercase tracking-wider">AI Autonomous Emergency Network</span>
+          <span className="text-xs font-bold uppercase tracking-wider">Autonomous Emergency Network</span>
         </div>
 
         {/* JEEVAN Heart / Shield Logo Icon */}
@@ -35,7 +35,7 @@ export default function HomePage() {
         </div>
 
         <h1 className="font-extrabold text-4xl sm:text-5xl md:text-6xl text-on-secondary-container tracking-tight mb-4">
-          JEEVAN <span className="text-primary-container">AI</span>
+          JEEVAN
         </h1>
         
         <p className="text-xl sm:text-2xl font-bold text-on-secondary-container/90 max-w-lg mb-4">
@@ -43,7 +43,7 @@ export default function HomePage() {
         </p>
 
         <p className="text-sm sm:text-base text-on-surface-variant max-w-md mb-10 leading-relaxed">
-          Zero-delay AI triage, automatic ALS ambulance dispatch, live vital telemetry, and pre-allocated ER hospital trauma bays.
+          Zero-delay triage, automatic ALS ambulance dispatch, live vital telemetry, and pre-allocated ER hospital trauma bays.
         </p>
 
         {/* Emergency Direct Trigger Button */}
@@ -87,7 +87,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-bold text-on-surface mb-1">Citizen App</h3>
                 <p className="text-xs text-on-surface-variant">
-                  AI Triage, 1-Tap SOS dispatch, Live GPS & Vitals tracking.
+                  Triage, 1-Tap SOS dispatch, Live GPS & Vitals tracking.
                 </p>
               </div>
               <span className="mt-4 text-xs font-bold text-primary-container flex items-center gap-1">
@@ -125,7 +125,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-bold text-on-surface mb-1">Central Command</h3>
                 <p className="text-xs text-on-surface-variant">
-                  Desktop 911 dispatcher grid, fleet management, AI route optimizer.
+                  Desktop 911 dispatcher grid, fleet management, route optimizer.
                 </p>
               </div>
               <span className="mt-4 text-xs font-bold text-[#1A237E] flex items-center gap-1">
