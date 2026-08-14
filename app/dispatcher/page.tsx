@@ -2,62 +2,69 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useEmergency } from "@/lib/emergency-context";
 
 interface Incident {
   id: string;
   type: string;
   location: string;
-  severity: "critical" | "high" | "moderate";
+  severity: "CRITICAL" | "HIGH" | "MODERATE";
   eta: string;
   unitAssigned: string;
+  hospital: string;
   status: string;
 }
 
-export default function DispatcherPage() {
-  const [activeFilter, setActiveFilter] = useState<"all" | "critical" | "high">("all");
+export default function CommandCenterPage() {
+  const { emergencyCase, dispatchAmbulance } = useEmergency();
+  const [activeFilter, setActiveFilter] = useState<"ALL" | "CRITICAL" | "HIGH" | "MODERATE">("ALL");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [incidents, setIncidents] = useState<Incident[]>([
+  const incidents: Incident[] = [
     {
-      id: "INC-9012",
-      type: "Cardiac / Heart Attack",
-      location: "NH-44, Sec 29, Delhi",
-      severity: "critical",
-      eta: "4m",
-      unitAssigned: "ALS Unit #04",
-      status: "En Route",
+      id: emergencyCase.caseId, // EMG-2048
+      type: emergencyCase.emergencyType,
+      location: emergencyCase.location,
+      severity: emergencyCase.priority,
+      eta: emergencyCase.eta,
+      unitAssigned: emergencyCase.assignedUnit,
+      hospital: emergencyCase.targetHospital,
+      status: emergencyCase.status.toUpperCase().replace("_", " "),
     },
     {
-      id: "INC-9013",
-      type: "Vehicle Collision",
-      location: "Outer Ring Rd, Pitampura",
-      severity: "critical",
-      eta: "7m",
-      unitAssigned: "ALS Unit #12",
-      status: "Dispatched",
+      id: "EMG-2049",
+      type: "Severe Vehicle Collision",
+      location: "Outer Ring Rd, Flyover Pier 14",
+      severity: "CRITICAL",
+      eta: "8 min",
+      unitAssigned: "ALS-208",
+      hospital: "CityCare Emergency Centre",
+      status: "DISPATCHED",
     },
     {
-      id: "INC-9014",
-      type: "Severe Respiratory Distress",
+      id: "EMG-2050",
+      type: "Acute Asthma Respiratory Distress",
       location: "Vasant Kunj, Block C",
-      severity: "high",
-      eta: "9m",
-      unitAssigned: "BLS Unit #08",
-      status: "Triage AI Active",
+      severity: "HIGH",
+      eta: "11 min",
+      unitAssigned: "BLS-102",
+      hospital: "Max Healthcare ER",
+      status: "EN ROUTE",
     },
     {
-      id: "INC-9015",
-      type: "Stroke Emergency",
+      id: "EMG-2051",
+      type: "Fainting & Head Contusion",
       location: "Connaught Place, Radial 3",
-      severity: "high",
-      eta: "5m",
-      unitAssigned: "ALS Unit #02",
-      status: "En Route",
+      severity: "MODERATE",
+      eta: "5 min",
+      unitAssigned: "BLS-109",
+      hospital: "Fortis ER",
+      status: "PATIENT ONBOARD",
     },
-  ]);
+  ];
 
   const filteredIncidents = incidents.filter((inc) => {
-    const matchesFilter = activeFilter === "all" || inc.severity === activeFilter;
+    const matchesFilter = activeFilter === "ALL" || inc.severity === activeFilter;
     const matchesSearch =
       inc.type.toLowerCase().includes(searchQuery.toLowerCase()) ||
       inc.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -66,233 +73,227 @@ export default function DispatcherPage() {
   });
 
   return (
-    <div className="min-h-[calc(100vh-45px)] bg-[#F5F5F5] text-on-surface flex flex-col md:flex-row overflow-hidden font-sans">
-      {/* Sidebar Drawer */}
-      <aside className="w-full md:w-64 bg-white border-r border-outline-variant p-4 flex flex-col justify-between shrink-0 shadow-sm">
-        <div>
-          {/* Dispatcher Header */}
-          <div className="flex items-center space-x-3 pb-4 mb-4 border-b border-outline-variant">
-            <div className="w-10 h-10 rounded-full bg-[#1A237E] text-white flex items-center justify-center font-bold text-sm shadow">
-              D44
-            </div>
+    <div className="min-h-[calc(100vh-48px)] bg-slate-100 text-slate-900 flex flex-col font-sans">
+      {/* Top 4 Operational Metrics Bar */}
+      <div className="bg-slate-900 text-white p-4 border-b border-slate-800 shadow-md">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/60 flex items-center justify-between">
             <div>
-              <h2 className="font-extrabold text-sm text-[#1A237E]">Central Command</h2>
-              <p className="text-[11px] text-on-surface-variant">Dispatcher ID: 4492</p>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Active Emergencies</span>
+              <span className="text-2xl font-extrabold text-white font-mono">12</span>
+            </div>
+            <div className="w-10 h-10 rounded-lg bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center">
+              <span className="material-symbols-outlined text-xl">person_alert</span>
             </div>
           </div>
 
-          {/* Navigation Links */}
-          <nav className="space-y-1">
-            <a
-              href="#"
-              className="flex items-center space-x-3 px-3 py-2 bg-primary-container/10 text-primary-container rounded-xl font-bold text-xs"
-            >
-              <span className="material-symbols-outlined text-base">dashboard</span>
-              <span>Live Command Dashboard</span>
-            </a>
-            <a
-              href="#"
-              className="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container rounded-xl text-xs font-medium transition-colors"
-            >
-              <span className="material-symbols-outlined text-base">map</span>
-              <span>City Fleet Map</span>
-            </a>
-            <a
-              href="#"
-              className="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container rounded-xl text-xs font-medium transition-colors"
-            >
-              <span className="material-symbols-outlined text-base">ambulance</span>
-              <span>Fleet Allocation</span>
-            </a>
-            <Link
-              href="/hospital"
-              className="flex items-center space-x-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container rounded-xl text-xs font-medium transition-colors"
-            >
-              <span className="material-symbols-outlined text-base">local_hospital</span>
-              <span>Hospital ER Capacity</span>
-            </Link>
-          </nav>
-        </div>
+          <div className="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/60 flex items-center justify-between">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Available Ambulances</span>
+              <span className="text-2xl font-extrabold text-emerald-400 font-mono">27</span>
+            </div>
+            <div className="w-10 h-10 rounded-lg bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+              <span className="material-symbols-outlined text-xl">ambulance</span>
+            </div>
+          </div>
 
-        {/* Quick Fleet Counter Box */}
-        <div className="p-3 bg-surface-container rounded-xl border border-outline-variant text-xs space-y-2 mt-4">
-          <div className="flex justify-between font-bold">
-            <span className="text-on-surface-variant">Active Ambulances</span>
-            <span className="text-primary-container font-mono-data">14 / 18</span>
+          <div className="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/60 flex items-center justify-between">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Critical Cases</span>
+              <span className="text-2xl font-extrabold text-red-500 font-mono">4</span>
+            </div>
+            <div className="w-10 h-10 rounded-lg bg-red-600/20 text-red-500 border border-red-500/30 flex items-center justify-center">
+              <span className="material-symbols-outlined text-xl">warning</span>
+            </div>
           </div>
-          <div className="w-full bg-outline-variant/40 rounded-full h-1.5 overflow-hidden">
-            <div className="bg-primary-container h-full w-[78%]"></div>
-          </div>
-          <div className="flex justify-between text-[10px] text-on-surface-variant">
-            <span>Avg Response: 6m 24s</span>
-            <span className="text-green-600 font-bold">99.4% SLA</span>
+
+          <div className="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/60 flex items-center justify-between">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Hospitals Ready</span>
+              <span className="text-2xl font-extrabold text-teal-400 font-mono">8</span>
+            </div>
+            <div className="w-10 h-10 rounded-lg bg-teal-600/20 text-teal-400 border border-teal-500/30 flex items-center justify-center">
+              <span className="material-symbols-outlined text-xl">local_hospital</span>
+            </div>
           </div>
         </div>
-      </aside>
+      </div>
 
-      {/* Main Command Dashboard */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top Command Bar */}
-        <header className="bg-white border-b border-outline-variant p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-          <div className="flex items-center space-x-3 w-full sm:w-auto">
-            <span className="material-symbols-outlined text-[#1A237E] text-2xl font-bold">emergency</span>
-            <h1 className="font-extrabold text-lg text-[#1A237E]">JEEVAN Central Dispatcher Grid</h1>
-          </div>
-
-          <div className="flex-1 max-w-md w-full">
-            <div className="relative">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-base">
-                search
-              </span>
-              <input
-                type="text"
-                placeholder="Search incidents, vehicles, locations..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-surface border border-outline-variant text-xs focus:outline-none focus:ring-2 focus:ring-primary-container"
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-3 text-xs">
-            <span className="font-bold text-on-surface-variant">
-              Active Calls: <strong className="text-primary-container text-sm">14</strong>
-            </span>
-            <button className="p-2 rounded-xl bg-surface border border-outline-variant hover:bg-surface-container transition-colors relative">
-              <span className="material-symbols-outlined text-base">notifications</span>
-              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-            </button>
-          </div>
-        </header>
-
-        {/* Content Layout */}
-        <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
-          {/* Left Incident List Panel */}
-          <div className="w-full lg:w-96 bg-white border-r border-outline-variant flex flex-col overflow-hidden shrink-0">
-            {/* Filter Tabs */}
-            <div className="p-3 border-b border-outline-variant flex items-center gap-2 bg-surface">
-              <button
-                onClick={() => setActiveFilter("all")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  activeFilter === "all"
-                    ? "bg-[#1A237E] text-white shadow-sm"
-                    : "bg-white text-on-surface-variant border border-outline-variant hover:bg-surface-container"
-                }`}
-              >
-                All Incidents ({incidents.length})
-              </button>
-              <button
-                onClick={() => setActiveFilter("critical")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  activeFilter === "critical"
-                    ? "bg-primary-container text-white shadow-sm"
-                    : "bg-white text-on-surface-variant border border-outline-variant hover:bg-surface-container"
-                }`}
-              >
-                Critical Red
-              </button>
+      {/* Main Command Center Layout */}
+      <div className="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Left Side: Emergency Incidents List & Filters (5 cols) */}
+        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h2 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                <span className="material-symbols-outlined text-slate-700 text-xl">list_alt</span>
+                Active Incident Queue
+              </h2>
+              <span className="text-xs font-mono font-bold text-slate-500">{filteredIncidents.length} Calls</span>
             </div>
 
-            {/* Incidents List */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-3">
-              {filteredIncidents.map((inc) => (
-                <div
-                  key={inc.id}
-                  className={`p-4 rounded-xl border transition-all cursor-pointer hover:shadow-md relative overflow-hidden ${
-                    inc.severity === "critical"
-                      ? "border-primary-container/40 bg-red-50/50 hover:bg-red-50"
-                      : "border-outline-variant/60 bg-white hover:bg-surface-container-low"
+            {/* Filters */}
+            <div className="flex items-center gap-1.5 pt-3 pb-2 overflow-x-auto text-xs">
+              {(["ALL", "CRITICAL", "HIGH", "MODERATE"] as const).map((filter) => (
+                <button
+                  key={filter}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`px-3 py-1.5 rounded-lg font-extrabold text-[11px] transition-all ${
+                    activeFilter === filter
+                      ? "bg-slate-900 text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
-                  <div className="absolute top-0 left-0 w-1.5 h-full bg-primary-container"></div>
-                  <div className="flex items-start justify-between mb-2">
-                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-primary-container text-white uppercase tracking-wider">
-                      {inc.id} • {inc.severity}
-                    </span>
-                    <span className="font-mono-data text-xs font-bold text-primary-container">ETA: {inc.eta}</span>
-                  </div>
-
-                  <h3 className="font-extrabold text-sm text-on-surface mb-1">{inc.type}</h3>
-                  <p className="text-xs text-on-surface-variant flex items-center gap-1 mb-2">
-                    <span className="material-symbols-outlined text-sm">location_on</span> {inc.location}
-                  </p>
-
-                  <div className="flex items-center justify-between text-[11px] pt-2 border-t border-outline-variant/30">
-                    <span className="font-bold text-secondary flex items-center gap-1">
-                      <span className="material-symbols-outlined text-xs">ambulance</span> {inc.unitAssigned}
-                    </span>
-                    <span className="bg-surface-container px-2 py-0.5 rounded font-medium text-on-surface-variant">
-                      {inc.status}
-                    </span>
-                  </div>
-                </div>
+                  {filter}
+                </button>
               ))}
+            </div>
+
+            {/* Incidents Cards List */}
+            <div className="space-y-3 mt-2 max-h-[460px] overflow-y-auto pr-1">
+              {filteredIncidents.map((inc) => {
+                const isCase2048 = inc.id === emergencyCase.caseId;
+                return (
+                  <div
+                    key={inc.id}
+                    className={`p-4 rounded-xl border transition-all ${
+                      isCase2048
+                        ? "bg-red-50/70 border-2 border-red-500 shadow-md"
+                        : "bg-white border-slate-200 hover:border-slate-300 shadow-sm"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex items-center space-x-2">
+                        <span className="font-mono text-xs font-extrabold text-slate-900">{inc.id}</span>
+                        <span
+                          className={`text-[10px] font-extrabold px-2 py-0.5 rounded ${
+                            inc.severity === "CRITICAL"
+                              ? "bg-red-600 text-white"
+                              : inc.severity === "HIGH"
+                              ? "bg-amber-500 text-white"
+                              : "bg-blue-600 text-white"
+                          }`}
+                        >
+                          {inc.severity}
+                        </span>
+                      </div>
+                      <span className="font-mono text-xs font-extrabold text-red-600">ETA: {inc.eta}</span>
+                    </div>
+
+                    <h3 className="font-extrabold text-slate-900 text-sm mb-1">{inc.type}</h3>
+                    <p className="text-xs text-slate-600 mb-2 flex items-center gap-1">
+                      <span className="material-symbols-outlined text-sm text-slate-400">location_on</span>
+                      {inc.location}
+                    </p>
+
+                    <div className="flex items-center justify-between text-[11px] pt-2 border-t border-slate-100 font-semibold text-slate-700">
+                      <span className="flex items-center gap-1 text-slate-900">
+                        <span className="material-symbols-outlined text-xs text-blue-600">ambulance</span>
+                        {inc.unitAssigned}
+                      </span>
+                      <span className="text-teal-700 font-bold">{inc.hospital}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side: Large Tactical Dispatch Map + Dispatch Recommendation (7 cols) */}
+        <div className="lg:col-span-7 space-y-4 flex flex-col justify-between">
+          {/* Main Area: Large Live Tactical Map */}
+          <div className="relative w-full h-[320px] rounded-xl overflow-hidden border border-slate-800 shadow-md bg-slate-950">
+            <div className="absolute inset-0 opacity-70 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:20px_20px] bg-slate-950 flex items-center justify-center">
+              {/* Tactical Pins */}
+              {/* EMG-2048 Pin */}
+              <div className="absolute left-[30%] top-[40%] flex flex-col items-center animate-pulse">
+                <div className="px-2 py-0.5 bg-red-600 text-white text-[10px] font-extrabold rounded shadow mb-1">
+                  EMG-2048 (CRITICAL)
+                </div>
+                <div className="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg border-2 border-white">
+                  <span className="material-symbols-outlined text-sm">emergency</span>
+                </div>
+              </div>
+
+              {/* ALS-204 Unit Pin */}
+              <div className="absolute left-[50%] top-[55%] flex flex-col items-center">
+                <div className="px-2 py-0.5 bg-blue-700 text-white text-[10px] font-bold rounded shadow mb-1">
+                  ALS-204 (En Route 6m)
+                </div>
+                <div className="w-7 h-7 rounded-full bg-blue-700 text-white flex items-center justify-center shadow border-2 border-white">
+                  <span className="material-symbols-outlined text-xs">ambulance</span>
+                </div>
+              </div>
+
+              {/* CityCare ER Pin */}
+              <div className="absolute right-[25%] top-[25%] flex flex-col items-center">
+                <div className="px-2 py-0.5 bg-teal-700 text-white text-[10px] font-bold rounded shadow mb-1">
+                  CityCare ER (TB-03)
+                </div>
+                <div className="w-7 h-7 rounded-full bg-teal-700 text-white flex items-center justify-center shadow border-2 border-white">
+                  <span className="material-symbols-outlined text-xs">local_hospital</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="absolute top-3 left-3 bg-slate-900/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-slate-800 text-xs font-semibold text-slate-300 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              <span>Central Tactical Dispatch Stream • Live Grid</span>
             </div>
           </div>
 
-          {/* Right Live Fleet Map Grid Overlay */}
-          <div className="flex-1 relative bg-slate-900 overflow-hidden flex flex-col">
-            <div className="absolute inset-0 opacity-70 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:20px_20px] flex items-center justify-center">
-              {/* Map grid graphics */}
-              <div className="relative w-full h-full p-8 flex flex-col justify-between">
-                {/* Active Pins Overlay */}
-                <div className="absolute top-1/4 left-1/3 flex flex-col items-center animate-pulse">
-                  <div className="px-2 py-1 bg-red-600 text-white text-[10px] font-extrabold rounded shadow-lg mb-1">
-                    INC-9012 (NH-44)
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center shadow-2xl border-2 border-white">
-                    <span className="material-symbols-outlined text-sm">emergency</span>
-                  </div>
-                </div>
+          {/* DISPATCH RECOMMENDATION Card */}
+          <div className="bg-white border-2 border-indigo-600 rounded-xl p-5 shadow-sm space-y-3">
+            <div className="flex items-center justify-between border-b border-indigo-100 pb-2">
+              <div className="flex items-center space-x-2">
+                <span className="material-symbols-outlined text-indigo-600 text-2xl">smart_toy</span>
+                <h3 className="font-extrabold text-slate-900 text-base">DISPATCH RECOMMENDATION</h3>
+              </div>
+              <span className="bg-indigo-100 text-indigo-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded border border-indigo-200 uppercase">
+                OPERATOR DECISION SUPPORT
+              </span>
+            </div>
 
-                <div className="absolute bottom-1/3 right-1/4 flex flex-col items-center">
-                  <div className="px-2 py-1 bg-[#1A237E] text-white text-[10px] font-bold rounded shadow-lg mb-1">
-                    ALS Unit #04 (Moving)
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-[#1A237E] text-white flex items-center justify-center shadow-xl border-2 border-white">
-                    <span className="material-symbols-outlined text-sm">ambulance</span>
-                  </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <span className="text-slate-500 font-bold uppercase text-[10px] block mb-1">Recommended Ambulance</span>
+                <div className="text-lg font-extrabold text-indigo-950 font-mono flex items-center gap-2">
+                  <span>{emergencyCase.assignedUnit}</span>
+                  <span className="text-xs font-normal text-slate-600">({emergencyCase.vehicleType})</span>
                 </div>
+                <p className="text-slate-700 font-semibold mt-1">
+                  Reason: <span className="text-indigo-900 font-bold">"Closest suitable available ALS unit"</span>
+                </p>
+              </div>
 
-                <div className="absolute top-1/2 right-1/3 flex flex-col items-center">
-                  <div className="px-2 py-1 bg-tertiary text-white text-[10px] font-bold rounded shadow-lg mb-1">
-                    Apollo Hospitals ER (Ready)
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-tertiary text-white flex items-center justify-center shadow-xl border-2 border-white">
-                    <span className="material-symbols-outlined text-sm">local_hospital</span>
-                  </div>
-                </div>
+              <div>
+                <span className="text-slate-500 font-bold uppercase text-[10px] block mb-1">Supporting Factors</span>
+                <ul className="space-y-1 text-slate-800 font-semibold">
+                  <li className="flex items-center gap-1.5 text-emerald-700">
+                    <span>✓</span> Distance ({emergencyCase.distance})
+                  </li>
+                  <li className="flex items-center gap-1.5 text-emerald-700">
+                    <span>✓</span> ALS capability (Cardiac Telemetry Ready)
+                  </li>
+                  <li className="flex items-center gap-1.5 text-emerald-700">
+                    <span>✓</span> Availability (Ready & Stationed)
+                  </li>
+                  <li className="flex items-center gap-1.5 text-emerald-700">
+                    <span>✓</span> Estimated arrival time ({emergencyCase.eta})
+                  </li>
+                </ul>
               </div>
             </div>
 
-            {/* Bottom Control Bar */}
-            <div className="absolute bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl border border-white/10 shadow-2xl flex flex-wrap items-center justify-between text-white text-xs gap-3">
-              <div className="flex items-center space-x-4">
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Selected Incident</span>
-                  <span className="font-extrabold text-sm text-red-400">INC-9012 (Cardiac)</span>
-                </div>
-                <div className="h-6 w-px bg-white/10"></div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">AI Recommended Route</span>
-                  <span className="font-bold text-green-400">Express Corridor (Save 3.2 min)</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/driver"
-                  className="px-4 py-2 bg-secondary hover:bg-secondary/90 text-white font-bold rounded-xl transition-colors flex items-center gap-1"
-                >
-                  <span className="material-symbols-outlined text-sm">ambulance</span> Driver View
-                </Link>
-                <Link
-                  href="/hospital"
-                  className="px-4 py-2 bg-tertiary hover:bg-tertiary/90 text-white font-bold rounded-xl transition-colors flex items-center gap-1"
-                >
-                  <span className="material-symbols-outlined text-sm">local_hospital</span> Hospital ER View
-                </Link>
-              </div>
+            <div className="pt-2 flex items-center justify-end space-x-3 border-t border-slate-100">
+              <button
+                onClick={() => dispatchAmbulance()}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-4 py-2 rounded-lg text-xs transition-colors flex items-center gap-1 shadow-sm"
+              >
+                <span className="material-symbols-outlined text-base">check_circle</span>
+                <span>Confirm & Authorize Dispatch</span>
+              </button>
             </div>
           </div>
         </div>
