@@ -43,7 +43,7 @@ export default function DispatcherPage() {
       severity: "high",
       eta: "9m",
       unitAssigned: "BLS Unit #08",
-      status: "Triage AI Active",
+      status: "Triage Active",
     },
     {
       id: "INC-9015",
@@ -274,7 +274,7 @@ export default function DispatcherPage() {
                 </div>
                 <div className="h-6 w-px bg-white/10"></div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">AI Recommended Route</span>
+                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Recommended Route</span>
                   <span className="font-bold text-green-400">Express Corridor (Save 3.2 min)</span>
                 </div>
               </div>

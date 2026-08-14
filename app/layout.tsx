@@ -3,8 +3,8 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "JEEVAN AI | Every Second Saves a Life",
-  description: "AI-Powered Emergency Medical Dispatch, Triage, and Hospital Telemetry Platform",
+  title: "JEEVAN | Every Second Saves a Life",
+  description: "Emergency Medical Dispatch, Triage, and Hospital Telemetry Platform",
 };
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
             <span className="material-symbols-outlined text-primary-container text-xl animate-pulse">
               emergency
             </span>
-            <span className="font-extrabold tracking-wider text-white">JEEVAN AI</span>
+            <span className="font-extrabold tracking-wider text-white">JEEVAN</span>
             <span className="bg-primary-container text-white px-2 py-0.5 rounded-full text-[10px] uppercase font-bold tracking-widest hidden sm:inline-block">
               EMERGENCY SYSTEM
             </span>

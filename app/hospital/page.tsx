@@ -52,7 +52,7 @@ export default function HospitalPage() {
                   CRITICAL INCOMING
                 </span>
               </h1>
-              <p className="text-xs text-white/80">JEEVAN AI Hospital Hub • ER Duty Lead: Dr. K. Sharma</p>
+              <p className="text-xs text-white/80">JEEVAN Hospital Hub • ER Duty Lead: Dr. K. Sharma</p>
             </div>
           </div>
 
